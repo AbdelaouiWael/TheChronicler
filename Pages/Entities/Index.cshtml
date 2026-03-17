@@ -1,0 +1,78 @@
+@page "{campaignId:int}"
+@using TheChronicler.Models
+@model TheChronicler.Pages.Entities.IndexModel
+@{
+    ViewData["Title"] = $"Entities — {Model.Campaign?.Name}";
+}
+
+<div class="page-header">
+    <div>
+        <h1>&#129497; Entities</h1>
+        <p class="breadcrumb-text">Campaign: <strong class="text-gold">@Model.Campaign?.Name</strong></p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-page="Create" asp-route-campaignId="@Model.CampaignId" class="btn btn-gold">+ New Entity</a>
+        <a asp-page="/Campaigns/Index" class="btn btn-outline-light-custom">Back</a>
+    </div>
+</div>
+
+@if (!Model.Entities.Any())
+{
+    <div class="alert-dark-custom text-center py-5">
+        <div style="font-size:3rem; margin-bottom:.75rem;">&#128101;</div>
+        <h4 class="text-gold mb-2">No Entities Yet</h4>
+        <p class="text-muted-custom mb-3">Add characters, NPCs, locations, and events to populate your campaign world.</p>
+        <a asp-page="Create" asp-route-campaignId="@Model.CampaignId" class="btn btn-gold">Add First Entity</a>
+    </div>
+}
+else
+{
+    <div class="card-dark">
+        <div class="card-body p-0">
+            <table class="table table-dark-custom mb-0">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th style="width:130px;">Type</th>
+                        <th style="width:110px;">Status</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var entity in Model.Entities)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@entity.Name</strong>
+                            </td>
+                            <td>
+                                <span class="badge-status @(entity.Type == EntityType.Character ? "badge-character" :
+                                    entity.Type == EntityType.NPC ? "badge-npc" :
+                                    entity.Type == EntityType.Location ? "badge-location" : "badge-event")">
+                                    @entity.Type
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge-status @(entity.Status == "Alive" ? "badge-alive" :
+                                    entity.Status == "Dead" ? "badge-dead" :
+                                    entity.Status == "Missing" ? "badge-missing" : "badge-unknown")">
+                                    @entity.Status
+                                </span>
+                            </td>
+                            <td class="text-muted-custom" style="font-size:.9rem;">
+                                @if (entity.Description != null && entity.Description.Length > 100)
+                                {
+                                    @entity.Description.Substring(0, 100)<span class="text-gold">...</span>
+                                }
+                                else
+                                {
+                                    @(entity.Description ?? "—")
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

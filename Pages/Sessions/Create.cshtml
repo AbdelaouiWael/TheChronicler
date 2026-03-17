@@ -1,0 +1,62 @@
+@page "{campaignId:int}"
+@model TheChronicler.Pages.Sessions.CreateModel
+@{
+    ViewData["Title"] = "Log New Session";
+}
+
+<div class="page-header">
+    <div>
+        <h1>&#128214; Log New Session</h1>
+        <p class="breadcrumb-text">Campaign: <strong class="text-gold">@Model.Campaign?.Name</strong></p>
+    </div>
+    <a asp-page="Index" asp-route-campaignId="@Model.CampaignId" class="btn btn-outline-light-custom">Back to Sessions</a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card-dark">
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" asp-for="CampaignId" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.SessionDate" class="form-label">Session Date</label>
+                        <input asp-for="Input.SessionDate" class="form-control" type="date" />
+                        <span asp-validation-for="Input.SessionDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Input.Notes" class="form-label">Session Notes</label>
+                        <textarea asp-for="Input.Notes" class="form-control" rows="10"
+                                  placeholder="What happened during this session? Describe key events, NPC interactions, combat encounters, discoveries..."></textarea>
+                        <span asp-validation-for="Input.Notes" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-gold">Save Session</button>
+                        <a asp-page="Index" asp-route-campaignId="@Model.CampaignId" class="btn btn-outline-light-custom">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 d-none d-lg-block">
+        <div class="alert-dark-custom">
+            <h5 class="text-gold mb-3" style="font-family:'Cinzel',serif;">Writing Tips</h5>
+            <ul class="text-muted-custom" style="font-size:.9rem; line-height:1.8; padding-left:1.2rem;">
+                <li>Start with a brief summary of the session</li>
+                <li>Note key NPC interactions</li>
+                <li>Record important locations visited</li>
+                <li>Highlight combat encounters or puzzles</li>
+                <li>Note any loot or rewards obtained</li>
+                <li>End with cliffhangers or open threads</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,61 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section">
+    <h1 class="hero-title">The Chronicler</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-subtitle">
+        A structured campaign intelligence system for tabletop RPGs.
+        Record sessions, track characters, map locations, and maintain the narrative continuity of your adventures.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+        <a asp-page="/Campaigns/Index" class="btn btn-gold btn-lg px-4">
+            Enter Your Campaigns
+        </a>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-gold btn-lg px-4">
+            Create Account
+        </a>
+    </div>
+</section>
+
+<div class="row g-4 mt-2 mb-5">
+    <div class="col-md-3 col-sm-6">
+        <div class="feature-card">
+            <span class="feature-icon">&#9876;</span>
+            <h5>Campaigns</h5>
+            <p>Create isolated campaign containers with status tracking and full ownership control.</p>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="feature-card">
+            <span class="feature-icon">&#128214;</span>
+            <h5>Sessions</h5>
+            <p>Log every session with structured notes, dates, and chronological navigation.</p>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="feature-card">
+            <span class="feature-icon">&#129497;</span>
+            <h5>Characters &amp; NPCs</h5>
+            <p>Track characters, NPCs, and their status throughout the story arc.</p>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="feature-card">
+            <span class="feature-icon">&#127759;</span>
+            <h5>Locations &amp; Events</h5>
+            <p>Map locations, record events, and link everything to your campaign timeline.</p>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mb-5">
+    <div class="card-dark d-inline-block px-4 py-3">
+        <span class="text-gold" style="font-family:'Cinzel',serif; font-size:1rem;">
+            Role-Based Access &bull; GM &amp; Player Roles &bull; SQLite Powered &bull; Future AI-Ready
+        </span>
+    </div>
+</div>
